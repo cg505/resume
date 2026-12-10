@@ -1,5 +1,8 @@
 \usepackage[letterpaper,margin=1in,top=0.5in]{geometry}
-\usepackage{libertine}
+%% \usepackage{libertine}
+% Inter, as on cg505.com; scaled down since its x-height is large.
+% proportional: the default tabular figures also widen the hyphen
+\usepackage[sfdefault,scale=0.94,proportional]{inter}
 \usepackage{changepage}
 \usepackage[hidelinks]{hyperref}
 \usepackage{enumitem}
@@ -8,12 +11,17 @@
 
 \setlist{nosep} % or \setlist{noitemsep} to leave spaaaaaace around whole list
 
+% one achievement per line, wrapped lines hang under the first
+\newlist{items}{itemize}{1}
+\setlist[items]{label={}, leftmargin=1em, itemindent=-1em, labelsep=0pt, labelwidth=0pt, nosep}
+
 \renewcommand*\familydefault{\sfdefault}
 \usepackage[T1]{fontenc}
 
 \pagestyle{empty}
 
 \setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em} % lets wide words like 25+ million records/day wrap
 \setlength{\fboxsep}{-\fboxrule}
 
 \newcommand{\link}[2]{\href{#1}{\underline{#2}}}
@@ -21,7 +29,7 @@
 \begin{document}
 \hfill%
 %% \fbox{%
-\begin{minipage}[b]{293pt}
+\begin{minipage}[b]{314pt}
   \fontsize{36pt}{36pt}\selectfont
   \color{cg505green}
   Christopher~Cooper%
@@ -30,7 +38,7 @@
 %% }%
 \hspace{10pt}\vrule\hspace{10pt}%
 %% \fbox{%
-\begin{minipage}[b]{108pt}
+\begin{minipage}[b]{122pt}
   % if you change the content of the minipage, check that it's the right size
   % make it smaller than it should be, then check "Overfull \hbox" message in compilation logs
   \href{mailto:christopher@cg505.com}{christopher@cg505.com}
@@ -107,27 +115,29 @@
   \begin{adjustwidth}{10pt}{}
     \emph{Founding Member of Technical Staff}\hfill October 2024 -- \emph{present}
 
-    \textbf{Took} SkyPilot Platform, the enterprise product built on open-source \link{https://github.com/skypilot-org/skypilot}{SkyPilot} (10k+ GitHub stars), \impact{from 0 to 1} with a small founding team, through to paying enterprise customers.
-    \textbf{Ran} upgrades, staged rollouts, on-call, and incident postmortems for enterprise deployments, working directly with customers' infrastructure teams.\\
-    \textbf{Scaled} Managed Jobs, SkyPilot's fault-tolerant batch job system, to run \impact{nearly 20x} more concurrent jobs than a large controller could in late 2024, more than even the biggest cloud VM could have run. % baseline: 4 jobs/vCPU before #4485; a 128-vCPU controller = 512 jobs; largest catalog VM (896 vCPUs) = 3584
-    \textbf{Rebuilt} its scheduler around database state instead of Ray placement groups, with separate launch and run limits. % #4485
-    \textbf{Added} job priorities and multi-user job queues on one shared controller. % #5682, #4787, #4733
-    \textbf{Landed} the redesign where one controller process manages many jobs, and made running controllers inside the API server the default for deployments. % #7051 (re-land of #6459), #9090
-    \textbf{Made} jobs survive controller failures: in-place emergency recovery that keeps running jobs on their clusters, resume after restarts, and compare-and-swap claims that stop duplicate controllers. % #9868, #10963, #10978, #10078, #11280, #10327, #10080
-    \textbf{Fixed} a priority inversion where launches waiting in a Kubernetes queue held every launch slot. % #10013
-    \textbf{Scale-tested} the job system to back the enterprise product's higher job limit.
-    \textbf{Let} jobs and services upload local files through the controller, with no cloud bucket needed.\\ % #4708, #6402
-    \textbf{Built} single sign-on for the API server: OAuth2 proxy integration in the Helm chart, cookie-based tokens, and a PKCE-style browser login for the CLI. % #5651, #5640, #8590, #9677
-    \textbf{Hardened} the API server for production: Postgres lock, statement, and idle-transaction deadlines, transient-error handling, and an async deadlock fix. % #10684, #10687, #11057, #7688
-    \textbf{Added} per-process memory metrics and a local disk GC so busy servers stay inside their Kubernetes limits. % #11621, #11635, #9689
-    \textbf{Built} \mbox{sky debug-dump}, which bundles server, cluster, and job state into one file for support.\\ % #8868, #9850, #9851, #9852
-    \textbf{Cut} cluster provisioning time \impact{up to 3x} by moving setup to uv. % #4414
-    \textbf{Introduced} \mbox{sky launch -{}-fast}, which skips re-provisioning unless the cluster's config changed. % #4159, #4289
-    \textbf{Added} node filtering for shared Kubernetes clusters, and made launches fail fast when pods are evicted or rejected instead of hanging until timeout. % #9151, #10800, #11283
-    \textbf{Added} Python 3.12 and 3.13 support, and fixed issues on AWS, GCP, Azure, and Nebius.\\ % #5304, #4414, #5143, #6442, #8151
-    \textbf{Extended} the release pipeline to publish release candidates to PyPI and test Helm upgrades with them. % #8188, #8264, #5446
-    \textbf{Merged} 330+ open-source PRs (9th-largest contributor by commits) and reviewed 500+.
-    \textbf{Wrote} docs for managed jobs and auth, and the blog post \link{https://blog.skypilot.co/abusing-sqlite-to-handle-concurrency/}{Abusing SQLite to Handle Concurrency}. % #4681, #4674, #5641, #6143, #6164
+    \begin{items}
+    \item \textbf{Took} SkyPilot Platform, the enterprise product built on open-source \link{https://github.com/skypilot-org/skypilot}{SkyPilot} (10k+ GitHub stars), \impact{from 0 to 1} with a small founding team, through to paying enterprise customers.
+    \item \textbf{Ran} upgrades, staged rollouts, on-call, and incident postmortems for enterprise deployments, working directly with customers' infrastructure teams.
+    \item \textbf{Scaled} Managed Jobs, SkyPilot's fault-tolerant batch job system, to run \impact{nearly 20x} more concurrent jobs than a large controller could in late 2024, more than even the biggest cloud VM could have run. % baseline: 4 jobs/vCPU before #4485; a 128-vCPU controller = 512 jobs; largest catalog VM (896 vCPUs) = 3584
+    \item \textbf{Rebuilt} its scheduler around database state instead of Ray placement groups, with separate launch and run limits. % #4485
+    \item \textbf{Added} job priorities and multi-user job queues on one shared controller. % #5682, #4787, #4733
+    \item \textbf{Landed} the redesign where one controller process manages many jobs, and made running controllers inside the API server the default for deployments. % #7051 (re-land of #6459), #9090
+    \item \textbf{Made} jobs survive controller failures: in-place emergency recovery that keeps running jobs on their clusters, resume after restarts, and compare-and-swap claims that stop duplicate controllers. % #9868, #10963, #10978, #10078, #11280, #10327, #10080
+    \item \textbf{Fixed} a priority inversion where launches waiting in a Kubernetes queue held every launch slot. % #10013
+    \item \textbf{Scale-tested} the job system to back the enterprise product's higher job limit.
+    \item \textbf{Let} jobs and services upload local files through the controller, with no cloud bucket needed. % #4708, #6402
+    \item \textbf{Built} single sign-on for the API server: OAuth2 proxy integration in the Helm chart, cookie-based tokens, and a PKCE-style browser login for the CLI. % #5651, #5640, #8590, #9677
+    \item \textbf{Hardened} the API server for production: Postgres lock, statement, and idle-transaction deadlines, transient-error handling, and an async deadlock fix. % #10684, #10687, #11057, #7688
+    \item \textbf{Added} per-process memory metrics and a local disk GC so busy servers stay inside their Kubernetes limits. % #11621, #11635, #9689
+    \item \textbf{Built} \mbox{sky debug-dump}, which bundles server, cluster, and job state into one file for support. % #8868, #9850, #9851, #9852
+    \item \textbf{Cut} cluster provisioning time \impact{up to 3x} by moving setup to uv. % #4414
+    \item \textbf{Introduced} \mbox{sky launch -{}-fast}, which skips re-provisioning unless the cluster's config changed. % #4159, #4289
+    \item \textbf{Added} node filtering for shared Kubernetes clusters, and made launches fail fast when pods are evicted or rejected instead of hanging until timeout. % #9151, #10800, #11283
+    \item \textbf{Added} Python 3.12 and 3.13 support, and fixed issues on AWS, GCP, Azure, and Nebius. % #5304, #4414, #5143, #6442, #8151
+    \item \textbf{Extended} the release pipeline to publish release candidates to PyPI and test Helm upgrades with them. % #8188, #8264, #5446
+    \item \textbf{Merged} 330+ open-source PRs (9th-largest contributor by commits) and reviewed 500+.
+    \item \textbf{Wrote} the blog post \link{https://blog.skypilot.co/abusing-sqlite-to-handle-concurrency/}{Abusing SQLite to Handle Concurrency}, and docs for managed jobs and auth. % #4681, #4674, #5641, #6143, #6164
+    \end{items}
   \end{adjustwidth}
 
   \vspace{5pt}
@@ -135,10 +145,12 @@
   \begin{adjustwidth}{10pt}{}
     \emph{Software Engineer}\hfill January 2021 -- December 2023
 
-    \textbf{Rolled out} a new terabyte-scale streaming database of test results handling \impact{25+ million records/day}, powering over a dozen internal analytic use cases.
-    \textbf{Utilized} this to intelligently select valuable tests, saving money and keeping code change validation fast  as the overall number of tests increased by 1.6x.\\
-    \textbf{Expanded} a test failure classifier to automatically handle 10s of millions of test results per day, enabling \impact{reduction of triage by 60-75\%}.
-    \textbf{Increased} release frequency by 2.4x via streaming analysis of test results.
+    \begin{items}
+    \item \textbf{Rolled out} a new terabyte-scale streaming database of test results handling \impact{25+ million records/day}, powering over a dozen internal analytic use cases.
+    \item \textbf{Utilized} this to intelligently select valuable tests, saving money and keeping code change validation fast  as the overall number of tests increased by 1.6x.
+    \item \textbf{Expanded} a test failure classifier to automatically handle 10s of millions of test results per day, enabling \impact{reduction of triage by 60-75\%}.
+    \item \textbf{Increased} release frequency by 2.4x via streaming analysis of test results.
+    \end{items}
   \end{adjustwidth}
 
   \vspace{5pt}
@@ -147,9 +159,11 @@
     \emph{Senior Software Engineer}\hfill May 2020 -- November 2020 (startup folded)\\
     \emph{Software Engineering Intern}\hfill Spring 2019
 
-    \textbf{Built} Blimp, a distributed tool to enable software development in the cloud, as part of a 5-person startup.
-    \textbf{Integrated} with the Kubernetes and Docker APIs directly.
-    \textbf{Implemented} multiple features end-to-end. %link generation and a web interface within this distributed architecture.
+    \begin{items}
+    \item \textbf{Built} Blimp, a distributed tool to enable software development in the cloud, as part of a 5-person startup.
+    \item \textbf{Integrated} with the Kubernetes and Docker APIs directly.
+    \item \textbf{Implemented} multiple features end-to-end. %link generation and a web interface within this distributed architecture.
+    \end{items}
   \end{adjustwidth}
 
   \vspace{5pt}
@@ -214,7 +228,7 @@
   %% \end{adjustwidth}
 
   \vspace{5pt}
-  \textbf{Saturn}\quad\emph{OSS arcade rhythm game; left Databricks to work on it full-time}\hfill January 2024 -- August 2024
+  \textbf{Saturn}\quad\emph{OSS arcade rhythm game, full-time after Databricks}\hfill January 2024 -- August 2024
 
   \vspace{5pt}
   \textbf{Open Computing Facility}\quad\link{https://www.ocf.berkeley.edu/}{ocf.berkeley.edu}\hfill University of California, Berkeley
@@ -223,12 +237,14 @@
     \emph{General Manager (overall org head role)}\hfill Summer 2019 -- Fall 2019\\
     \emph{Technical Manager}\hfill Fall 2018 -- Spring 2020
 
-    \textbf{Led} \textasciitilde{}100 volunteer staff and 8 paid staff, using \$90k+/yr of funding to serve the Berkeley campus.
+    \begin{items}
+    \item \textbf{Led} \textasciitilde{}100 volunteer and 8 paid staff, using \$90k+/yr of funding to serve the Berkeley campus.
     %% \textbf{Leveraged} \impact{industry-standard tools} like Kubernetes, LDAP/Kerberos, and Puppet config management.
     %% \textbf{Maintained} an array of servers providing \impact{webhosting with 800k+ daily hits}, software mirrors, high performance computing, and other services to 6000+ active users and 1000+ student organizations.
     %% \textbf{Managed} a computer lab of 30 Debian Linux workstations with thousands of weekly users.
-    \textbf{Maintained} servers providing \impact{webhosting with 800k+ daily hits}, mirrors, and HPC to 6000+ users and 1000+ student groups, plus a 30-seat Linux lab, using Kubernetes, LDAP/Kerberos, and Puppet.
+    \item \textbf{Maintained} servers providing \impact{webhosting with 800k+ daily hits}, mirrors, and HPC to 6000+ users and 1000+ student groups, plus a 30-seat Linux lab, using Kubernetes, LDAP/Kerberos, and Puppet.
 
+    \end{items}
   \end{adjustwidth}
 
   %% \vspace{5pt}
