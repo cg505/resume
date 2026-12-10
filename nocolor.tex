@@ -1,6 +1,8 @@
 \documentclass[11pt]{article}
 \newcommand{\color}[1]{}
 \newcommand{\impact}[1]{#1}
-\newcommand{\sectionfont}{\Large\bfseries}
+% \vphantom{p}: every heading gets a descender's depth, so the rule under
+% "Education" (no descenders) sits where it does under "Work Experience"
+\newcommand{\sectionfont}{\Large\bfseries\leavevmode\vphantom{p}}
 
 \input{main.tex}

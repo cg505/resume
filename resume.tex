@@ -2,6 +2,8 @@
 \usepackage{xcolor}
 \definecolor{cg505green}{HTML}{00791b}
 \newcommand{\impact}[1]{\textcolor{cg505green}{\nohyphens{#1}}}
-\newcommand{\sectionfont}{\Large\bfseries\color{cg505green}}
+% \vphantom{p}: every heading gets a descender's depth, so the rule under
+% "Education" (no descenders) sits where it does under "Work Experience"
+\newcommand{\sectionfont}{\Large\bfseries\color{cg505green}\leavevmode\vphantom{p}}
 
 \input{main.tex}
